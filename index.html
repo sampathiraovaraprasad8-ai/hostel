@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hostel Smart Management System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./main.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="app-inner">
+      <!-- LOGIN VIEW -->
+      <div id="loginView" class="view login-view active">
+        <section class="login-left">
+          <div class="login-pill">
+            <span class="login-pill-dot"></span>
+            HOSTEL SMART MANAGEMENT SYSTEM
+          </div>
+          <h1 class="login-title">
+            Modern portal for
+            <span class="login-highlight">Students</span> &amp; Wardens.
+          </h1>
+          <p class="login-subtitle">
+            Digitise outing approvals, mess feedback, complaints, lost &amp; found, and important hostel communication — built for college hostels.
+          </p>
+
+          <div class="feature-carousel">
+            <article class="feature-card active" data-feature-index="0">
+              <div class="feature-tag">Outings</div>
+              <div class="feature-title">QR-based Gate Pass Approval</div>
+              <div class="feature-desc">
+                Students submit outing requests with timing and reason, wardens approve them online, and a unique QR gate pass is generated for security.
+              </div>
+            </article>
+            <article class="feature-card" data-feature-index="1">
+              <div class="feature-tag">Mess</div>
+              <div class="feature-title">Weekly Menu Voting</div>
+              <div class="feature-desc">
+                Daily voting on meals helps the mess team plan menus based on real demand, improving satisfaction and reducing food wastage.
+              </div>
+            </article>
+            <article class="feature-card" data-feature-index="2">
+              <div class="feature-tag">Support</div>
+              <div class="feature-title">Complaint Tracking</div>
+              <div class="feature-desc">
+                Students can raise room, washroom or Wi‑Fi issues and track status from <strong>Pending</strong> to <strong>Resolved</strong>.
+              </div>
+            </article>
+            <article class="feature-card" data-feature-index="3">
+              <div class="feature-tag">Community</div>
+              <div class="feature-title">Lost &amp; Found Board</div>
+              <div class="feature-desc">
+                Broadcast lost items to all hostel residents and mark them as claimed when the owner collects from the office.
+              </div>
+            </article>
+          </div>
+
+          <div class="login-meta">
+            <span>Designed for universities and professional hostels.</span>
+            <div class="login-indicators">
+              <div class="indicator-dot active" data-feature-dot="0"></div>
+              <div class="indicator-dot" data-feature-dot="1"></div>
+              <div class="indicator-dot" data-feature-dot="2"></div>
+              <div class="indicator-dot" data-feature-dot="3"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="login-right">
+          <div class="login-card">
+            <header class="login-header">
+              <h1>Secure Sign In</h1>
+              <span class="login-badge">Demo Only</span>
+            </header>
+
+            <div id="roleToggle" class="role-toggle">
+              <div class="role-toggle-slider"></div>
+              <div class="role-option active" data-role="student">Student</div>
+              <div class="role-option" data-role="admin">Admin</div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="loginEmail">Institution Email</label>
+              <input id="loginEmail" class="input-field" type="email" placeholder="you@college.edu">
+              <p class="login-hint">
+                Student demo: <strong>student@hostel.com</strong> &nbsp;|&nbsp;
+                Admin demo: <strong>admin@hostel.com</strong>
+              </p>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="loginPassword">Password</label>
+              <input id="loginPassword" class="input-field" type="password" placeholder="••••••••">
+              <p class="login-hint">
+                Student password: <strong>123456</strong> &nbsp;&nbsp;
+                Admin password: <strong>admin123</strong>
+              </p>
+            </div>
+
+            <button id="loginButton" class="btn-primary">
+              <span>Enter Dashboard</span>
+              <span class="icon">→</span>
+            </button>
+
+            <div id="loginError" class="login-error"></div>
+
+            <footer class="login-footer">
+              <div class="login-demo">
+                <span>Quick fill:</span>
+                <span class="pill" data-demo="student">Student</span>
+                <span class="pill" data-demo="admin">Admin</span>
+              </div>
+              <span>All data is simulated.</span>
+            </footer>
+          </div>
+        </section>
+      </div>
+
+      <!-- MAIN APP VIEW -->
+      <div id="appView" class="view" style="display:none;">
+        <div class="app-layout">
+          <!-- SIDEBAR -->
+          <aside class="sidebar">
+            <div class="sidebar-header">
+              <div class="sidebar-logo">H</div>
+              <div class="sidebar-title-block">
+                <span class="sidebar-title">Hostel Hub</span>
+                <span id="sidebarRoleText" class="sidebar-subtitle">Student Portal</span>
+              </div>
+            </div>
+
+            <nav id="sidebarStudentNav" class="sidebar-nav">
+              <div class="nav-section-label">Student</div>
+              <div class="nav-item active" data-panel="student-dashboard">
+                <div class="nav-item-main">
+                  <span class="nav-icon">🏠</span>
+                  <span class="nav-label">Dashboard</span>
+                </div>
+                <span class="nav-badge">Home</span>
+              </div>
+              <div class="nav-item" data-panel="student-outing">
+                <div class="nav-item-main">
+                  <span class="nav-icon">🎫</span>
+                  <span class="nav-label">Apply Outing</span>
+                </div>
+              </div>
+              <div class="nav-item" data-panel="student-mess">
+                <div class="nav-item-main">
+                  <span class="nav-icon">🍽️</span>
+                  <span class="nav-label">Mess Voting</span>
+                </div>
+              </div>
+              <div class="nav-item" data-panel="student-lostfound">
+                <div class="nav-item-main">
+                  <span class="nav-icon">🧳</span>
+                  <span class="nav-label">Lost &amp; Found</span>
+                </div>
+              </div>
+              <div class="nav-item" data-panel="student-complaint">
+                <div class="nav-item-main">
+                  <span class="nav-icon">📝</span>
+                  <span class="nav-label">Submit Complaint</span>
+                </div>
+              </div>
+              <div class="nav-item" data-panel="student-complaint-status">
+                <div class="nav-item-main">
+                  <span class="nav-icon">📌</span>
+                  <span class="nav-label">Complaint Status</span>
+                </div>
+                <span id="studentComplaintBadge" class="nav-badge">0</span>
+              </div>
+              <div class="nav-item" data-panel="student-announcements">
+                <div class="nav-item-main">
+                  <span class="nav-icon">📢</span>
+                  <span class="nav-label">Announcements</span>
+                </div>
+              </div>
+              <div class="nav-item" data-panel="student-profile">
+                <div class="nav-item-main">
+                  <span class="nav-icon">👤</span>
+                  <span class="nav-label">Profile</span>
+                </div>
+              </div>
+              <div class="nav-item" id="studentLogoutItem">
+                <div class="nav-item-main">
+                  <span class="nav-icon">↩</span>
+                  <span class="nav-label">Logout</span>
+                </div>
+              </div>
+            </nav>
+
+            <nav id="sidebarAdminNav" class="sidebar-nav" style="display:none;">
+              <div class="nav-section-label">Admin</div>
+              <div class="nav-item active" data-panel="admin-dashboard">
+                <div class="nav-item-main">
+                  <span class="nav-icon">📊</span>
+                  <span class="nav-label">Dashboard</span>
+                </div>
+                <span class="nav-badge">Overview</span>
+              </div>
+              <div class="nav-item" data-panel="admin-outing">
+                <div class="nav-item-main">
+                  <span class="nav-icon">✅</span>
+                  <span class="nav-label">Outing Requests</span>
+                </div>
+                <span id="adminOutingBadge" class="nav-badge">0</span>
+              </div>
+              <div class="nav-item" data-panel="admin-qr">
+                <div class="nav-item-main">
+                  <span class="nav-icon">🔳</span>
+                  <span class="nav-label">QR Generator</span>
+                </div>
+              </div>
+              <div class="nav-item" data-panel="admin-mess">
+                <div class="nav-item-main">
+                  <span class="nav-icon">📈</span>
+                  <span class="nav-label">Mess Voting Results</span>
+                </div>
+              </div>
+              <div class="nav-item" data-panel="admin-lostfound">
+                <div class="nav-item-main">
+                  <span class="nav-icon">🧭</span>
+                  <span class="nav-label">Lost &amp; Found</span>
+                </div>
+              </div>
+              <div class="nav-item" data-panel="admin-complaints">
+                <div class="nav-item-main">
+                  <span class="nav-icon">🧹</span>
+                  <span class="nav-label">Complaint Management</span>
+                </div>
+                <span id="adminComplaintBadge" class="nav-badge">0</span>
+              </div>
+              <div class="nav-item" data-panel="admin-announcements">
+                <div class="nav-item-main">
+                  <span class="nav-icon">📣</span>
+                  <span class="nav-label">Announcements</span>
+                </div>
+              </div>
+              <div class="nav-item" data-panel="admin-students">
+                <div class="nav-item-main">
+                  <span class="nav-icon">👥</span>
+                  <span class="nav-label">Student Records</span>
+                </div>
+              </div>
+              <div class="nav-item" data-panel="admin-analytics">
+                <div class="nav-item-main">
+                  <span class="nav-icon">📊</span>
+                  <span class="nav-label">Analytics</span>
+                </div>
+              </div>
+              <div class="nav-item" id="adminLogoutItem">
+                <div class="nav-item-main">
+                  <span class="nav-icon">↩</span>
+                  <span class="nav-label">Logout</span>
+                </div>
+              </div>
+            </nav>
+
+            <footer class="sidebar-footer">
+              <div class="sidebar-role-pill">
+                <span id="sidebarUserLabel">Student</span>
+                <span id="sidebarUserId" style="color:#9CA3AF;">ID: STU-01</span>
+              </div>
+              <div id="sidebarBackToLogin" class="sidebar-logout">← Switch Account</div>
+            </footer>
+          </aside>
+
+          <!-- MAIN CONTENT -->
+          <main class="main">
+            <header class="topbar">
+              <div class="topbar-left">
+                <h2 id="topbarTitle" class="topbar-title">Student Dashboard</h2>
+                <p id="topbarSubtitle" class="topbar-subtitle">
+                  Track your outings, mess choices, complaints and updates in one place.
+                </p>
+              </div>
+              <div class="topbar-right">
+                <div id="topbarAnnouncementBtn" class="topbar-announcement-pill">
+                  <span class="topbar-announcement-pill-dot"></span>
+                  <span id="topbarAnnouncementText">No new announcements</span>
+                </div>
+                <div class="profile-chip">
+                  <div id="profileAvatar" class="profile-avatar">ST</div>
+                  <div class="profile-info">
+                    <span id="profileName" class="profile-name">Student User</span>
+                    <span id="profileEmail" class="profile-email">student@hostel.com</span>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            <section class="content-wrapper">
+              <div class="content-surface">
+                <div class="content-scroll">
+                  <!-- STUDENT PANELS -->
+                  <section id="panel-student-dashboard" class="panel active">
+                    <div class="panel-header">
+                      <div class="panel-title-group">
+                        <h3 class="panel-title">Student Overview</h3>
+                        <p class="panel-subtitle">
+                          A snapshot of your latest outing request, mess voting and support activity.
+                        </p>
+                      </div>
+                      <div class="panel-actions">
+                        Status updates sync with admin actions.
+                      </div>
+                    </div>
+                    <div class="card-grid-4">
+                      <article class="card">
+                        <header class="card-header">
+                          <span class="card-title">Outing Request</span>
+                          <span id="studentDashOutingStatus" class="card-badge">No request</span>
+                        </header>
+                        <div id="studentDashOutingBody" class="card-body">
+                          You have not submitted any outing request yet. Use the <strong>Apply Outing</strong> page to request permission.
+                        </div>
+                      </article>
+                      <article class="card">
+                        <header class="card-header">
+                          <span class="card-title">Mess Voting</span>
+                          <span id="studentDashMessStatus" class="card-badge">Not yet voted</span>
+                        </header>
+                        <div id="studentDashMessBody" class="card-body">
+                          Vote for today's meal to help the mess team plan better and reduce food wastage.
+                        </div>
+                      </article>
+                      <article class="card">
+                        <header class="card-header">
+                          <span class="card-title">Complaints</span>
+                          <span id="studentDashComplaintStatus" class="card-badge">0 open</span>
+                        </header>
+                        <div id="studentDashComplaintBody" class="card-body">
+                          No active complaints right now. If you face any issues, you can submit a complaint.
+                        </div>
+                      </article>
+                      <article class="card">
+                        <header class="card-header">
+                          <span class="card-title">Announcements</span>
+                          <span id="studentDashAnnouncementStatus" class="card-badge">0 notices</span>
+                        </header>
+                        <div id="studentDashAnnouncementBody" class="card-body">
+                          Hostel circulars and meeting details posted by the warden will appear here.
+                        </div>
+                      </article>
+                    </div>
+                    <div class="card-grid-2">
+                      <article class="card">
+                        <header class="card-header">
+                          <span class="card-title">Latest Outing History</span>
+                          <span class="card-badge">Last 3</span>
+                        </header>
+                        <div id="studentDashOutingHistory" class="card-body"></div>
+                      </article>
+                      <article class="card">
+                        <header class="card-header">
+                          <span class="card-title">Complaint Status Timeline</span>
+                          <span class="card-badge">Latest</span>
+                        </header>
+                        <div id="studentDashComplaintTimeline" class="card-body"></div>
+                      </article>
+                    </div>
+                  </section>
+
+                  <section id="panel-student-outing" class="panel">
+                    <div class="panel-header">
+                      <div class="panel-title-group">
+                        <h3 class="panel-title">Apply for Outing</h3>
+                        <p class="panel-subtitle">
+                          Submit outing details online. Your warden will review and approve or reject.
+                        </p>
+                      </div>
+                    </div>
+                    <article class="card">
+                      <header class="card-header">
+                        <span class="card-title">Outing Request Form</span>
+                        <span class="card-badge">Sent to Admin</span>
+                      </header>
+                      <div class="card-body">
+                        <div class="form-row">
+                          <div class="form-field">
+                            <label class="form-label" for="outingDateInput">Date</label>
+                            <input id="outingDateInput" type="date" class="form-input">
+                          </div>
+                          <div class="form-field">
+                            <label class="form-label" for="outingFromInput">From Time</label>
+                            <input id="outingFromInput" type="time" class="form-input">
+                          </div>
+                          <div class="form-field">
+                            <label class="form-label" for="outingToInput">To Time</label>
+                            <input id="outingToInput" type="time" class="form-input">
+                          </div>
+                        </div>
+                        <div class="form-row">
+                          <div class="form-field">
+                            <label class="form-label" for="outingReasonInput">Reason</label>
+                            <textarea id="outingReasonInput" class="form-textarea" placeholder="Example: Family function, medical, personal work..."></textarea>
+                          </div>
+                        </div>
+                      </div>
+                      <footer class="card-footer">
+                        <button id="submitOutingBtn" class="btn btn-primary-sm">Submit Request</button>
+                      </footer>
+                    </article>
+                    <article class="card" style="margin-top:10px;">
+                      <header class="card-header">
+                        <span class="card-title">Your Outing Requests</span>
+                        <span class="card-badge">History</span>
+                      </header>
+                      <div class="card-body">
+                        <div id="studentOutingTableWrapper" class="table-wrapper"></div>
+                        <div id="studentOutingQrWrapper"></div>
+                      </div>
+                    </article>
+                  </section>
+
+                  <section id="panel-student-mess" class="panel">
+                    <div class="panel-header">
+                      <div class="panel-title-group">
+                        <h3 class="panel-title">Mess Food Voting</h3>
+                        <p class="panel-subtitle">
+                          Vote once per day for your preferred meal option. Your choice updates the statistics.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="card-grid-2">
+                      <article class="card">
+                        <header class="card-header">
+                          <span class="card-title">Today's Meal Options</span>
+                          <span class="card-badge">One vote per day</span>
+                        </header>
+                        <div id="studentMessOptions" class="card-body"></div>
+                      </article>
+                      <article class="card">
+                        <header class="card-header">
+                          <span class="card-title">Today's Summary</span>
+                          <span class="card-badge">Aggregated</span>
+                        </header>
+                        <div id="studentMessSummary" class="card-body"></div>
+                      </article>
+                    </div>
+                  </section>
+
+                  <section id="panel-student-lostfound" class="panel">
+                    <div class="panel-header">
+                      <div class="panel-title-group">
+                        <h3 class="panel-title">Lost &amp; Found</h3>
+                        <p class="panel-subtitle">
+                          Post items you found or search for items you lost inside the hostel.
+                        </p>
+                      </div>
+                    </div>
+                    <article class="card">
+                      <header class="card-header">
+                        <span class="card-title">Post Lost Item</span>
+                        <span class="card-badge">Broadcast</span>
+                      </header>
+                      <div class="card-body">
+                        <div class="form-row">
+                          <div class="form-field">
+                            <label class="form-label" for="lostItemNameInput">Item Name</label>
+                            <input id="lostItemNameInput" class="form-input" placeholder="Example: Blue wallet">
+                          </div>
+                          <div class="form-field">
+                            <label class="form-label" for="lostItemLocationInput">Location Found / Lost</label>
+                            <input id="lostItemLocationInput" class="form-input" placeholder="Example: Mess, Block B corridor">
+                          </div>
+                        </div>
+                        <div class="form-row">
+                          <div class="form-field">
+                            <label class="form-label" for="lostItemDescriptionInput">Description</label>
+                            <textarea id="lostItemDescriptionInput" class="form-textarea" placeholder="Color, brand, marks, approx time, etc."></textarea>
+                          </div>
+                        </div>
+                        <div class="form-row">
+                          <div class="form-field">
+                            <label class="form-label">Upload Image (simulated)</label>
+                            <div class="lost-image-sim"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <footer class="card-footer">
+                        <button id="postLostItemBtn" class="btn btn-primary-sm">Post Lost Item</button>
+                      </footer>
+                    </article>
+                    <article class="card" style="margin-top:10px;">
+                      <header class="card-header">
+                        <span class="card-title">Current Lost &amp; Found Posts</span>
+                        <span class="card-badge">Shared</span>
+                      </header>
+                      <div id="studentLostFoundList" class="card-body"></div>
+                    </article>
+                  </section>
+
+                  <section id="panel-student-complaint" class="panel">
+                    <div class="panel-header">
+                      <div class="panel-title-group">
+                        <h3 class="panel-title">Submit Complaint</h3>
+                        <p class="panel-subtitle">
+                          Share room, washroom, Wi‑Fi or mess related issues with hostel management.
+                        </p>
+                      </div>
+                    </div>
+                    <article class="card">
+                      <header class="card-header">
+                        <span class="card-title">Complaint Form</span>
+                        <span class="card-badge">Sent to Admin</span>
+                      </header>
+                      <div class="card-body">
+                        <div class="form-row">
+                          <div class="form-field">
+                            <label class="form-label" for="complaintRoomInput">Room Number</label>
+                            <input id="complaintRoomInput" class="form-input" placeholder="Example: B-204">
+                          </div>
+                          <div class="form-field">
+                            <label class="form-label" for="complaintTypeSelect">Issue Type</label>
+                            <select id="complaintTypeSelect" class="form-select">
+                              <option value="Room">Room</option>
+                              <option value="Washroom">Washroom</option>
+                              <option value="Mess">Mess</option>
+                              <option value="WiFi">Wi‑Fi</option>
+                              <option value="Other">Other</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="form-row">
+                          <div class="form-field">
+                            <label class="form-label" for="complaintDescriptionInput">Description</label>
+                            <textarea id="complaintDescriptionInput" class="form-textarea" placeholder="Explain the issue briefly."></textarea>
+                          </div>
+                        </div>
+                      </div>
+                      <footer class="card-footer">
+                        <button id="submitComplaintBtn" class="btn btn-primary-sm">Submit Complaint</button>
+                      </footer>
+                    </article>
+                  </section>
+
+                  <section id="panel-student-complaint-status" class="panel">
+                    <div class="panel-header">
+                      <div class="panel-title-group">
+                        <h3 class="panel-title">Complaint Status</h3>
+                        <p class="panel-subtitle">
+                          Track each complaint from Pending to Resolved.
+                        </p>
+                      </div>
+                    </div>
+                    <article class="card">
+                      <header class="card-header">
+                        <span class="card-title">Complaint List</span>
+                        <span class="card-badge">Live Status</span>
+                      </header>
+                      <div id="studentComplaintTable" class="card-body"></div>
+                    </article>
+                  </section>
+
+                  <section id="panel-student-announcements" class="panel">
+                    <div class="panel-header">
+                      <div class="panel-title-group">
+                        <h3 class="panel-title">Hostel Announcements</h3>
+                        <p class="panel-subtitle">
+                          Important updates, meeting schedules and instructions posted by admin.
+                        </p>
+                      </div>
+                    </div>
+                    <article class="card">
+                      <header class="card-header">
+                        <span class="card-title">Latest Notices</span>
+                        <span class="card-badge">Read-only</span>
+                      </header>
+                      <div id="studentAnnouncementList" class="card-body"></div>
+                    </article>
+                  </section>
+
+                  <section id="panel-student-profile" class="panel">
+                    <div class="panel-header">
+                      <div class="panel-title-group">
+                        <h3 class="panel-title">Profile</h3>
+                        <p class="panel-subtitle">
+                          View your hostel details and basic information stored in the system.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="card-grid-2">
+                      <article class="card">
+                        <header class="card-header">
+                          <span class="card-title">Personal Information</span>
+                          <span class="card-badge">Read-only</span>
+                        </header>
+                        <div id="studentProfileInfo" class="card-body"></div>
+                      </article>
+                      <article class="card">
+                        <header class="card-header">
+                          <span class="card-title">Hostel Activity Snapshot</span>
+                          <span class="card-badge">Summary</span>
+                        </header>
+                        <div id="studentProfileActivity" class="card-body"></div>
+                      </article>
+                    </div>
+                  </section>
+
+                  <!-- ADMIN PANELS -->
+                  <section id="panel-admin-dashboard" class="panel">
+                    <div class="panel-header">
+                      <div class="panel-title-group">
+                        <h3 class="panel-title">Admin Overview</h3>
+                        <p class="panel-subtitle">
+                          Monitor outing requests, complaints, mess voting and student activity at a glance.
+                        </p>
+                      </div>
+                      <div class="panel-actions">
+                        Sample data for demonstration. All counts generated on the client.
+                      </div>
+                    </div>
+                    <div class="stat-grid">
+                      <article class="stat-card">
+                        <div class="stat-pill">Students</div>
+                        <div class="stat-label">Total Students</div>
+                        <div id="adminStatTotalStudents" class="stat-value">0</div>
+                        <div id="adminStatStudentTrend" class="stat-trend">Active hostel residents</div>
+                      </article>
+                      <article class="stat-card">
+                        <div class="stat-pill">Complaints</div>
+                        <div class="stat-label">Pending Complaints</div>
+                        <div id="adminStatPendingComplaints" class="stat-value">0</div>
+                        <div id="adminStatComplaintTrend" class="stat-trend">Complaints awaiting action</div>
+                      </article>
+                      <article class="stat-card">
+                        <div class="stat-pill">Outings</div>
+                        <div class="stat-label">Active Outing Requests</div>
+                        <div id="adminStatActiveOutings" class="stat-value">0</div>
+                        <div id="adminStatOutingTrend" class="stat-trend">Pending + approved for today</div>
+                      </article>
+                      <article class="stat-card">
+                        <div class="stat-pill">Mess</div>
+                        <div class="stat-label">Voting Activity</div>
+                        <div id="adminStatMessVotes" class="stat-value">0</div>
+                        <div id="adminStatMessTrend" class="stat-trend">Votes across today's options</div>
+                      </article>
+                    </div>
+                    <div class="card-grid-2" style="margin-top:10px;">
+                      <article class="card">
+                        <header class="card-header">
+                          <span class="card-title">Recent Outing Requests</span>
+                          <span class="card-badge">Admin View</span>
+                        </header>
+                        <div id="adminDashOutingTable" class="card-body"></div>
+                      </article>
+                      <article class="card">
+                        <header class="card-header">
+                          <span class="card-title">Complaint Resolution Snapshot</span>
+                          <span class="card-badge">Admin View</span>
+                        </header>
+                        <div id="adminDashComplaintSummary" class="card-body"></div>
+                      </article>
+                    </div>
+                  </section>
+
+                  <section id="panel-admin-outing" class="panel">
+                    <div class="panel-header">
+                      <div class="panel-title-group">
+                        <h3 class="panel-title">Outing Requests Management</h3>
+                        <p class="panel-subtitle">
+                          Approve or reject student outing requests. Approved requests generate QR passes.
+                        </p>
+                      </div>
+                    </div>
+                    <article class="card">
+                      <header class="card-header">
+                        <span class="card-title">Pending Requests</span>
+                        <span class="card-badge">Action Required</span>
+                      </header>
+                      <div id="adminOutingPending" class="card-body"></div>
+                    </article>
+                    <article class="card" style="margin-top:10px;">
+                      <header class="card-header">
+                        <span class="card-title">All Requests</span>
+                        <span class="card-badge">History</span>
+                      </header>
+                      <div id="adminOutingAll" class="card-body"></div>
+                    </article>
+                  </section>
+
+                  <section id="panel-admin-qr" class="panel">
+                    <div class="panel-header">
+                      <div class="panel-title-group">
+                        <h3 class="panel-title">QR Code Generator</h3>
+                        <p class="panel-subtitle">
+                          Generate a QR style card manually for a student outing if needed.
+                        </p>
+                      </div>
+                    </div>
+                    <article class="card">
+                      <header class="card-header">
+                        <span class="card-title">Manual QR Generation</span>
+                        <span class="card-badge">Admin Tool</span>
+                      </header>
+                      <div class="card-body">
+                        <div class="form-row">
+                          <div class="form-field">
+                            <label class="form-label" for="qrStudentNameInput">Student Name</label>
+                            <input id="qrStudentNameInput" class="form-input" placeholder="Example: Rahul Kumar">
+                          </div>
+                          <div class="form-field">
+                            <label class="form-label" for="qrDateInput">Outing Date</label>
+                            <input id="qrDateInput" type="date" class="form-input">
+                          </div>
+                        </div>
+                      </div>
+                      <footer class="card-footer">
+                        <button id="generateQrBtn" class="btn btn-primary-sm">Generate QR Card</button>
+                      </footer>
+                    </article>
+                    <article class="card" style="margin-top:10px;">
+                      <header class="card-header">
+                        <span class="card-title">Preview</span>
+                        <span class="card-badge">Simulated QR</span>
+                      </header>
+                      <div id="adminQrPreview" class="card-body">
+                        <div class="empty-state">Generate a QR card to see a preview here.</div>
+                      </div>
+                    </article>
+                  </section>
+
+                  <section id="panel-admin-mess" class="panel">
+                    <div class="panel-header">
+                      <div class="panel-title-group">
+                        <h3 class="panel-title">Mess Voting Results</h3>
+                        <p class="panel-subtitle">
+                          Understand student preferences to design balanced menus and minimise food wastage.
+                        </p>
+                      </div>
+                    </div>
+                    <article class="card">
+                      <header class="card-header">
+                        <span class="card-title">Today's Options - Vote Distribution</span>
+                        <span class="card-badge">Live</span>
+                      </header>
+                      <div id="adminMessResults" class="card-body"></div>
+                    </article>
+                    <article class="card" style="margin-top:10px;">
+                      <header class="card-header">
+                        <span class="card-title">Weekly Menu (Example)</span>
+                        <span class="card-badge">Static + Votes</span>
+                      </header>
+                      <div id="adminMessWeekly" class="card-body"></div>
+                    </article>
+                  </section>
+
+                  <section id="panel-admin-lostfound" class="panel">
+                    <div class="panel-header">
+                      <div class="panel-title-group">
+                        <h3 class="panel-title">Lost &amp; Found Management</h3>
+                        <p class="panel-subtitle">
+                          Review lost &amp; found posts, mark items as claimed, or remove outdated entries.
+                        </p>
+                      </div>
+                    </div>
+                    <article class="card">
+                      <header class="card-header">
+                        <span class="card-title">Lost &amp; Found Posts</span>
+                        <span class="card-badge">Moderation</span>
+                      </header>
+                      <div id="adminLostFoundList" class="card-body"></div>
+                    </article>
+                  </section>
+
+                  <section id="panel-admin-complaints" class="panel">
+                    <div class="panel-header">
+                      <div class="panel-title-group">
+                        <h3 class="panel-title">Complaint Management</h3>
+                        <p class="panel-subtitle">
+                          Review complaints from students and update their statuses.
+                        </p>
+                      </div>
+                    </div>
+                    <article class="card">
+                      <header class="card-header">
+                        <span class="card-title">Open Complaints</span>
+                        <span class="card-badge">Needs Action</span>
+                      </header>
+                      <div id="adminComplaintsOpen" class="card-body"></div>
+                    </article>
+                    <article class="card" style="margin-top:10px;">
+                      <header class="card-header">
+                        <span class="card-title">All Complaints</span>
+                        <span class="card-badge">History</span>
+                      </header>
+                      <div id="adminComplaintsAll" class="card-body"></div>
+                    </article>
+                  </section>
+
+                  <section id="panel-admin-announcements" class="panel">
+                    <div class="panel-header">
+                      <div class="panel-title-group">
+                        <h3 class="panel-title">Announcements</h3>
+                        <p class="panel-subtitle">
+                          Post important updates that instantly appear on student dashboards.
+                        </p>
+                      </div>
+                    </div>
+                    <article class="card">
+                      <header class="card-header">
+                        <span class="card-title">New Announcement</span>
+                        <span class="card-badge">Broadcast</span>
+                      </header>
+                      <div class="card-body">
+                        <div class="form-row">
+                          <div class="form-field">
+                            <label class="form-label" for="announcementTitleInput">Title</label>
+                            <input id="announcementTitleInput" class="form-input" placeholder="Example: Hostel meeting at 6 PM">
+                          </div>
+                          <div class="form-field">
+                            <label class="form-label" for="announcementCategorySelect">Category</label>
+                            <select id="announcementCategorySelect" class="form-select">
+                              <option value="General">General</option>
+                              <option value="Mess">Mess</option>
+                              <option value="Maintenance">Maintenance</option>
+                              <option value="Discipline">Discipline</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="form-row">
+                          <div class="form-field">
+                            <label class="form-label" for="announcementMessageInput">Message</label>
+                            <textarea id="announcementMessageInput" class="form-textarea" placeholder="Write a concise but clear announcement."></textarea>
+                          </div>
+                        </div>
+                      </div>
+                      <footer class="card-footer">
+                        <button id="postAnnouncementBtn" class="btn btn-primary-sm">Post Announcement</button>
+                      </footer>
+                    </article>
+                    <article class="card" style="margin-top:10px;">
+                      <header class="card-header">
+                        <span class="card-title">All Announcements</span>
+                        <span class="card-badge">Latest First</span>
+                      </header>
+                      <div id="adminAnnouncementList" class="card-body"></div>
+                    </article>
+                  </section>
+
+                  <section id="panel-admin-students" class="panel">
+                    <div class="panel-header">
+                      <div class="panel-title-group">
+                        <h3 class="panel-title">Student Records</h3>
+                        <p class="panel-subtitle">
+                          View basic hostel student information with simple search.
+                        </p>
+                      </div>
+                      <div class="panel-actions">
+                        <input id="studentSearchInput" class="search-input" placeholder="Search by name, email or room">
+                      </div>
+                    </div>
+                    <article class="card">
+                      <header class="card-header">
+                        <span class="card-title">Student List</span>
+                        <span class="card-badge">Example Data</span>
+                      </header>
+                      <div id="adminStudentTable" class="card-body"></div>
+                    </article>
+                  </section>
+
+                  <section id="panel-admin-analytics" class="panel">
+                    <div class="panel-header">
+                      <div class="panel-title-group">
+                        <h3 class="panel-title">Analytics</h3>
+                        <p class="panel-subtitle">
+                          Visualise activity levels across key hostel operations.
+                        </p>
+                      </div>
+                    </div>
+                    <article class="card">
+                      <header class="card-header">
+                        <span class="card-title">Key Metrics</span>
+                        <span class="card-badge">Summary</span>
+                      </header>
+                      <div id="adminAnalyticsSummary" class="card-body"></div>
+                    </article>
+                  </section>
+
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div id="announcementModal" class="modal-backdrop">
+      <div class="modal-dialog">
+        <header class="modal-header">
+          <h3 class="modal-title">Latest Announcements</h3>
+          <button id="announcementModalClose" class="modal-close">×</button>
+        </header>
+        <section id="announcementModalBody" class="modal-body"></section>
+        <footer class="modal-footer">
+          <button id="announcementModalOk" class="btn btn-primary-sm">Close</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
